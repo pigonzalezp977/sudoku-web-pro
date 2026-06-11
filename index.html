@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Web Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 Sudoku Web</h1>
+            <div class="stats">
+                <span>⏱️ Tiempo: <strong id="timer-display">00:00</strong></span>
+                <span>🏆 Victorias hoy: <strong id="wins-counter">0</strong></span>
+            </div>
+        </header>
+
+        <div class="controls">
+            <label for="difficulty">Dificultad:</label>
+            <select id="difficulty">
+                <option value="easy">Fácil</option>
+                <option value="medium">Medio</option>
+                <option value="hard">Difícil</option>
+                <option value="expert">Experto</option>
+            </select>
+            <button id="btn-new-game" class="primary-btn">Nuevo Juego</button>
+            <button id="btn-pause" class="secondary-btn">Pausar</button>
+        </div>
+
+        <div id="sudoku-board"></div>
+
+        <div class="numpad">
+            <button class="num-btn" data-val="1">1</button>
+            <button class="num-btn" data-val="2">2</button>
+            <button class="num-btn" data-val="3">3</button>
+            <button class="num-btn" data-val="4">4</button>
+            <button class="num-btn" data-val="5">5</button>
+            <button class="num-btn" data-val="6">6</button>
+            <button class="num-btn" data-val="7">7</button>
+            <button class="num-btn" data-val="8">8</button>
+            <button class="num-btn" data-val="9">9</button>
+            <button class="num-btn clear-btn" data-val="">⌫</button>
+        </div>
+
+        <div class="actions">
+            <button id="btn-verify">Verificar</button>
+            <button id="btn-restart" class="danger-btn">Reiniciar Tablero</button>
+        </div>
+    </div>
+
+    <!-- Modal de Recompensas -->
+    <div id="reward-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="btn-close-modal">&times;</span>
+            <h2 class="modal-title">¡Felicidades! 🎉</h2>
+            <p class="modal-subtitle">¡Has ganado 3 partidas! Aquí tienes una sorpresa por tu esfuerzo:</p>
+            <div id="reward-container"></div>
+            <button id="btn-continue" class="primary-btn">Continuar Jugando</button>
+        </div>
+    </div>
+
+    <script src="recompensas.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
